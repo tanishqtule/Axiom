@@ -21,4 +21,4 @@ The GitHub Pages workflow deploys the static files from the `main` branch.
 
 ## Attribution
 
-Some commits in the visible history are authored by Claude. The repository also builds on the CodeCrafters Redis challenge and tutorial linked in the source project history.
+Some commits in the visible history are authored by Claude. That authorship is retained in the commit history for transparency.
