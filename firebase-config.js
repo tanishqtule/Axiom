@@ -54,9 +54,12 @@ const AXIOM_FIREBASE_CONFIG = {
    match /databases/{database}/documents {
      // Notes: only the owner can read or write their notes
      match /notes/{noteId} {
-       allow read, write: if request.auth != null
+       allow read, delete: if request.auth != null
            && resource.data.user_id == request.auth.uid;
        allow create: if request.auth != null
+           && request.resource.data.user_id == request.auth.uid;
+       allow update: if request.auth != null
+           && resource.data.user_id == request.auth.uid
            && request.resource.data.user_id == request.auth.uid;
      }
    }
