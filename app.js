@@ -303,7 +303,7 @@ class NoteManager {
         title: 'Welcome to Axiom ✦',
         content: `# Welcome to Axiom ✦
 
-Axiom is your **3D knowledge universe** — a premium, local-first note-taking app where ideas form constellations.
+Axiom is a 3D knowledge space that syncs notes through Firebase when you sign in and uses a local browser cache for offline access.
 
 ## Getting Started
 
@@ -380,7 +380,7 @@ Use the **Canvas** view for spatial thinking — drag note cards around an infin
 
 - Use the **Split** view to edit and preview simultaneously
 - **Focus Mode** (\`Ctrl+Shift+F\`) hides the sidebars for distraction-free writing
-- Your notes are stored **100% locally** — no account needed`,
+- Notes sync through Firebase when you sign in. Offline mode uses a local browser cache. Do not store sensitive information until the deployed rules and encryption have been reviewed.`,
         tags: ['guide', 'tips']
       },
       {
