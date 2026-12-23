@@ -27,9 +27,9 @@ function fmtFullDate(ts) {
 
 /* ════════════════════════════════════════════════════════
    ENCRYPTION MANAGER
-   AES-256-GCM client-side encryption using Web Crypto API.
-   Key is derived from userId via PBKDF2 so notes are
-   unreadable in Firebase without the signed-in user's UID.
+   AES-GCM wraps note fields before cloud sync. The key is derived
+   from a Firebase UID and fixed salt, so it is not a strong
+   confidentiality boundary. Do not use this for sensitive notes.
 ════════════════════════════════════════════════════════ */
 class EncryptionManager {
   constructor(userId) {
@@ -75,7 +75,7 @@ class EncryptionManager {
       return btoa(String.fromCharCode(...buf));
     } catch (e) {
       console.warn('[Axiom] Encryption failed:', e.message);
-      return plaintext; // graceful fallback
+      throw new Error('Encryption failed; refusing to save plaintext.');
     }
   }
 
@@ -98,8 +98,8 @@ class EncryptionManager {
 /* ════════════════════════════════════════════════════════
    FIREBASE STORAGE MANAGER
    Cloud-first (Firestore), localStorage as offline cache.
-   All sensitive fields (title, content, tags) are
-   AES-256-GCM encrypted before leaving the browser.
+   Note fields are AES-GCM encoded before cloud sync. The current
+   key design is not a strong confidentiality boundary; see README.
 ════════════════════════════════════════════════════════ */
 class FirebaseManager {
   constructor() {
